@@ -523,7 +523,7 @@
     <string name="embed_lyrics">嵌入歌詞</string>
     <string name="save_lrc_file">儲存為 .lrc 檔案</string>
     <string name="lyrics">歌詞</string>
-    <string name="bgutils_info">yt-dlp 的來源證明令牌 (PO Token) 提供者。\n啟用此功能後，YTDLnis 將託管產生 POT 的 HTTP 伺服器，並安裝 yt-dlp 所使用的相關外掛程式。</string>
+    <string name="bgutils_info">yt-dlp 的來源證明令牌 (PO Token) 提供者。\n啟用此功能後，AkariFetch 將託管產生 POT 的 HTTP 伺服器，並安裝 yt-dlp 所使用的相關外掛程式。</string>
     <string name="write_atleast_one_potoken">你需要寫入來源證明令牌至少一次</string>
     <string name="x_offset">X 偏移量</string>
     <string name="y_offset">Y 偏移量</string>
@@ -618,7 +618,7 @@
     <string name="notset">未設定</string>
     <string name="external">外部</string>
     <string name="exit">結束</string>
-    <string name="packages_description">套件是 YTDLnis 用來協助執行 yt-dlp 指令的輔助應用程式。部分套件已經內建，但您也可以安裝新發布的版本，無須更新應用程式。安裝的 APK 會取代應用程式使用的內建版本。</string>
+    <string name="packages_description">套件是 AkariFetch 用來協助執行 yt-dlp 指令的輔助應用程式。部分套件已經內建，但您也可以安裝新發布的版本，無須更新應用程式。安裝的 APK 會取代應用程式使用的內建版本。</string>
     <string name="bgutils_pot_generation_script_info">若要使用 BgUtils POT 提供者，應用程式需要從 GitHub 下載 Brainicism/bgutil-ytdlp-pot-provider 儲存庫並開始安裝。這可能需要一段時間才能完成。要立即繼續嗎？</string>
     <string name="burn_subs">燒錄字幕</string>
     <string name="check_clipboard_home_summary">在主畫面自動偵測剪貼簿中的網址</string>
@@ -666,7 +666,7 @@
     <string name="download_anyway">仍要下載</string>
     <string name="write_ytdlp_terminal">在終端機自動輸入 yt-dlp</string>
     <string name="clear">清除</string>
-    <string name="welcome_title">歡迎使用 YTDLnis</string>
+    <string name="welcome_title">歡迎使用 AkariFetch</string>
     <string name="welcome_subtitle">使用 yt-dlp 下載影片和音訊。讓我們先完成一些基本設定。</string>
     <string name="welcome_get_started">開始使用</string>
     <string name="welcome_restore_backup">從備份還原</string>
@@ -676,7 +676,7 @@
     <string name="welcome_guide_summary">指南涵蓋應用程式的所有功能、下載、指令範本與常見問題排解。您可以隨時從網站開啟。</string>
     <string name="welcome_open_guide">開啟指南</string>
     <string name="welcome_permissions_title">權限</string>
-    <string name="welcome_permissions_summary">授予這些權限可讓 YTDLnis 發揮最佳功能。之後可在設定中變更。</string>
+    <string name="welcome_permissions_summary">授予這些權限可讓 AkariFetch 發揮最佳功能。之後可在設定中變更。</string>
     <string name="welcome_perm_storage">儲存空間存取權</string>
     <string name="welcome_perm_storage_summary">需要此權限才能將下載內容儲存到裝置。</string>
     <string name="welcome_perm_notifications">通知</string>
@@ -689,7 +689,7 @@
     <string name="welcome_allowed">已允許</string>
     <string name="welcome_required">必要</string>
     <string name="welcome_updates_title">更新</string>
-    <string name="welcome_updates_summary">選擇 YTDLnis 保持最新的方式。</string>
+    <string name="welcome_updates_summary">選擇 AkariFetch 保持最新的方式。</string>
     <string name="welcome_next">下一步</string>
     <string name="welcome_finish">完成</string>
     <string name="lyrics_offset">時間偏移</string>
@@ -750,7 +750,7 @@
     <string name="installer_system_unavailable">此版本無法使用。請在下方選擇 Shizuku 或安裝程式應用程式</string>
     <string name="installer_shizuku_description">透過 Shizuku 在背景安裝</string>
     <string name="installer_shizuku_not_running">Shizuku 尚未執行。請先啟動 Shizuku</string>
-    <string name="allow_install_unknown_apps">允許 YTDLnis 安裝應用程式，然後再試一次</string>
+    <string name="allow_install_unknown_apps">允許 AkariFetch 安裝應用程式，然後再試一次</string>
     <string name="install_cancelled">安裝已取消</string>
     <string name="install_failed_code">安裝失敗（代碼 %1$s）</string>
     <string name="install_failed_incompatible">安裝失敗：已安裝的版本使用了不同的金鑰簽署。請先解除安裝</string>

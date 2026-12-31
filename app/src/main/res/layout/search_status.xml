@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- what the running fetch is doing, from the engines' own output; coloured like the search bar -->
-<com.deniscerri.ytdl.ui.SearchStatusView xmlns:android="http://schemas.android.com/apk/res/android"
+<net.akiwave.akarifetch.ui.SearchStatusView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/search_status"
     android:layout_width="match_parent"
@@ -63,4 +63,4 @@
         android:contentDescription="@string/cancel"
         app:icon="@drawable/baseline_stop_24" />
 
-</com.deniscerri.ytdl.ui.SearchStatusView>
+</net.akiwave.akarifetch.ui.SearchStatusView>

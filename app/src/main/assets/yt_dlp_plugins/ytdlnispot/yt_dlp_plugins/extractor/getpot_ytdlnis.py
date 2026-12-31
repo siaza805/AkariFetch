@@ -1,5 +1,5 @@
 """
-PO Token provider that asks the YTDLnis app to mint web PO Tokens with its BotGuard WebView.
+PO Token provider that asks the AkariFetch app to mint web PO Tokens with its BotGuard WebView.
 
 The app runs a loopback HTTP server only while the option is enabled and passes
 its port and key through the YTDLNIS_POT_PORT / YTDLNIS_POT_KEY env variables.
@@ -25,7 +25,7 @@ from yt_dlp.networking.exceptions import HTTPError, RequestError
 class YtdlnisPTP(PoTokenProvider):
     PROVIDER_VERSION = '1.0.0'
     PROVIDER_NAME = 'ytdlnis-webview'
-    BUG_REPORT_LOCATION = 'https://github.com/deniscerri/ytdlnis/issues'
+    BUG_REPORT_LOCATION = 'https://github.com/siaza805/AkariFetch/issues'
 
     _SUPPORTED_CLIENTS = WEBPO_CLIENTS
     _SUPPORTED_CONTEXTS = (PoTokenContext.GVS, PoTokenContext.PLAYER, PoTokenContext.SUBS)
@@ -51,7 +51,7 @@ class YtdlnisPTP(PoTokenProvider):
                 Request(
                     url, data=payload, headers={'Content-Type': 'application/json'},
                     proxies={'all': None}, extensions={'timeout': 120.0}),
-                note=f'Requesting {request.context.value} PO Token for {request.internal_client_name} client from YTDLnis',
+                note=f'Requesting {request.context.value} PO Token for {request.internal_client_name} client from AkariFetch',
             )
             data = json.loads(response.read().decode())
         except HTTPError as e:
@@ -60,12 +60,12 @@ class YtdlnisPTP(PoTokenProvider):
                 message = json.loads(e.response.read().decode()).get('error') or message
             except Exception:
                 pass
-            raise PoTokenProviderError(f'YTDLnis could not mint a PO Token: {message}', expected=True) from e
+            raise PoTokenProviderError(f'AkariFetch could not mint a PO Token: {message}', expected=True) from e
         except RequestError as e:
-            raise PoTokenProviderError(f'Could not reach the YTDLnis PO Token server: {e}', expected=True) from e
+            raise PoTokenProviderError(f'Could not reach the AkariFetch PO Token server: {e}', expected=True) from e
 
         po_token = data.get('po_token')
         if not po_token:
-            raise PoTokenProviderError('YTDLnis returned an empty PO Token')
+            raise PoTokenProviderError('AkariFetch returned an empty PO Token')
 
         return PoTokenResponse(po_token=po_token, expires_at=data.get('expires_at'))

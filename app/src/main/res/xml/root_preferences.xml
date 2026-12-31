@@ -98,11 +98,11 @@
         <Preference
             app:icon="@drawable/baseline_security_24"
             app:key="security"
-            app:summary="🔐 YTDLnis - Privacy Policy"
+            app:summary="🔐 AkariFetch - Privacy Policy"
             app:title="@string/security">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://github.com/deniscerri/ytdlnis/blob/main/SECURITY.md" />
+                android:data="https://github.com/siaza805/AkariFetch/blob/main/SECURITY.md" />
         </Preference>
 
         <Preference
@@ -112,18 +112,28 @@
             app:title="@string/license">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://github.com/deniscerri/ytdlnis/blob/main/LICENSE" />
+                android:data="https://github.com/siaza805/AkariFetch/blob/main/LICENSE" />
+        </Preference>
+
+        <Preference
+            app:icon="@drawable/ic_code"
+            app:key="upstream_credit"
+            app:summary="YTDLnis by Denis Çerri and contributors (GPL-3.0)"
+            app:title="Based on">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/deniscerri/ytdlnis" />
         </Preference>
 
         <Preference
             app:icon="@drawable/ic_code"
             app:key="rreth"
-            app:summary="https://github.com/deniscerri/ytdlnis"
+            app:summary="https://github.com/siaza805/AkariFetch"
             app:allowDividerBelow="true"
             app:title="@string/source_code">
             <intent
                 android:action="android.intent.action.VIEW"
-                android:data="https://github.com/deniscerri/ytdlnis" />
+                android:data="https://github.com/siaza805/AkariFetch" />
         </Preference>
 
 
