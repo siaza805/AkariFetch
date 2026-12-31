@@ -788,7 +788,7 @@
     <string name="installer_system_unavailable">لا يوجد في هذا البناء للتطبيق ، استعمل تطبيق Shizuku أو أي تطبيق أخر متوفر في الخيارات الأتية</string>
     <string name="installer_shizuku_description">يتم التثبيت في الخلفية من خلال تطبيق Shizuku</string>
     <string name="installer_shizuku_not_running">تطبيق Shizuku لا يعمل حاليا ، أفتح التطبيق أولا</string>
-    <string name="allow_install_unknown_apps">يحتاج تطبيق YTDlnis خاصية الوصول لتثبيت التطبيقات ، ثم أعد المحاوله مرة ثانية</string>
+    <string name="allow_install_unknown_apps">يحتاج تطبيق AkariFetch خاصية الوصول لتثبيت التطبيقات ، ثم أعد المحاوله مرة ثانية</string>
     <string name="install_cancelled">تم إلغاء التثبيت</string>
     <string name="install_failed_code">فشل التثبيت ( الكود %1$s )</string>
     <string name="install_failed_incompatible">فشل التثبيت : التطبيق المثبت حاليا يحتاج إلغاء التثبيت لتثبيت التطبيق الجديد . حاول مجددا بعد إلغاء تثبيت التطبيق الحالي</string>

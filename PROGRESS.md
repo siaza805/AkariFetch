@@ -7,8 +7,8 @@ Updated at every milestone so work can resume after an interruption.
 |---|---|---|
 | 1 | Toolchain + upstream build | done |
 | 2 | Baseline benchmark | done |
-| 3 | Rebrand, GPL credit, CI | in progress (verifying build) |
-| 4 | Blood hybrid core (ARM64, API 28+) with Kotlin fallback | not started |
+| 3 | Rebrand, GPL credit, CI | done (44 Kotlin + 14 Python tests, github/fdroid/izzy release build, emulator smoke 3/3; pushed e69fedab) |
+| 4 | Blood hybrid core (ARM64, API 28+) with Kotlin fallback | in progress |
 | 5 | Bug fixes and performance, with regression tests | not started |
 | 6 | After-benchmark, regression, final CI | not started |
 
