@@ -1,0 +1,213 @@
+namespace akari
+
+// Progress and ETA parser for yt-dlp / aria2c / ffmpeg output lines.
+// Must behave exactly like KotlinLineParser.kt; native/parity.sh checks that.
+//
+// Result: bits 0..31 percent * 1000 (0xFFFFFFFF = none), bits 32..61 ETA seconds,
+// bit 62 has ETA, bit 63 transient progress line.
+
+const NONE: u64 = 4294967295
+const HAS_ETA: u64 = 4611686018427387904
+const TRANSIENT: u64 = 9223372036854775808
+const MAX_NUMBER: u64 = 1000000
+const MAX_ETA: u64 = 1073741823
+
+fn is_digit(b: u8) -> bool { b >= 48 && b <= 57 }
+
+fn is_space(b: u8) -> bool { b == 32 || (b >= 9 && b <= 13) }
+
+fn is_word(b: u8) -> bool {
+    is_digit(b) || (b >= 97 && b <= 122) || (b >= 65 && b <= 90) || b == 95
+}
+
+fn matches(s: [u8], needle: [u8], at: u64) -> bool {
+    if at + needle.len() > s.len() { return false }
+    for j in 0..needle.len() {
+        if s[at + j] != needle[j] { return false }
+    }
+    true
+}
+
+// s.len() when not found
+fn index_of(s: [u8], needle: [u8], from: u64) -> u64 {
+    let i = from
+    while i + needle.len() <= s.len() {
+        if matches(s, needle, i) { return i }
+        i += 1
+    }
+    s.len()
+}
+
+fn skip_digits(s: [u8], start: u64) -> u64 {
+    let i = start
+    while i < s.len() && is_digit(s[i]) { i += 1 }
+    i
+}
+
+fn number(s: [u8], start: u64, end: u64) -> u64 {
+    let value: u64 = 0
+    for i in start..end {
+        value = value * 10 + (s[i] - 48).to_u64()
+        if value > MAX_NUMBER { value = MAX_NUMBER }
+    }
+    value
+}
+
+fn pack(milli: u64, eta: u64) -> u64 {
+    let m = if milli > MAX_NUMBER * 1000 { MAX_NUMBER * 1000 } else { milli }
+    let e = if eta > MAX_ETA { MAX_ETA } else { eta }
+    m | (e << 32) | HAS_ETA
+}
+
+// returns MAX when there is no clock at `start`
+fn clock(s: [u8], start: u64) -> u64 {
+    let i = skip_digits(s, start)
+    if i == start || i >= s.len() || s[i] != 58 { return std.u64.MAX }
+    let total = number(s, start, i)
+    let second = i + 1
+    i = skip_digits(s, second)
+    if i == second { return std.u64.MAX }
+    total = total * 60 + number(s, second, i)
+    if i < s.len() && s[i] == 58 {
+        second = i + 1
+        i = skip_digits(s, second)
+        if i > second { total = total * 60 + number(s, second, i) }
+    }
+    total
+}
+
+fn download(s: [u8], start: u64) -> u64 {
+    let n = s.len()
+    let i = start
+    while i < n && is_space(s[i]) { i += 1 }
+    if i == start { return NONE }
+
+    let int_start = i
+    i = skip_digits(s, i)
+    if i == int_start || i + 3 >= n { return NONE }
+    if s[i] != 46 || !is_digit(s[i + 1]) { return NONE }
+    if s[i + 2] != 37 || s[i + 3] != 32 { return NONE }
+    let milli = number(s, int_start, i) * 1000 + (s[i + 1] - 48).to_u64() * 100
+
+    if n < 5 { return NONE }
+    let past = n - 4
+    while past > i + 4 {
+        let at = past - 1
+        if matches(s, b" ETA ", at) {
+            let eta = clock(s, at + 5)
+            if eta != std.u64.MAX { return pack(milli, eta) }
+        }
+        past -= 1
+    }
+    NONE
+}
+
+fn unit_factor(k: u64) -> u64 {
+    if k == 0 { 1 } else if k == 1 { 60 } else { 3600 }
+}
+
+fn unit_byte(k: u64) -> u8 {
+    if k == 0 { 115 } else if k == 1 { 109 } else { 104 }
+}
+
+fn aria_eta(s: [u8], from: u64) -> u64 {
+    let end = from
+    while end < s.len() && s[end] != 93 { end += 1 }
+    let total: u64 = 0
+    for k in 0..3 {
+        if end < from + 1 || s[end - 1] != unit_byte(k) { continue }
+        let start = end - 1
+        while start > from && is_digit(s[start - 1]) { start -= 1 }
+        if start == end - 1 { continue }
+        total += number(s, start, end - 1) * unit_factor(k)
+        end = start
+    }
+    total
+}
+
+// thousandths, MAX when malformed
+fn decimal(s: [u8], start: u64, end: u64) -> u64 {
+    let dot = start
+    while dot < end && s[dot] != 46 { dot += 1 }
+    let whole = number(s, start, dot)
+    let fraction: u64 = 0
+    let scale: u64 = 100
+    let i = dot
+    while i < end && s[i] == 46 { i += 1 }
+    while i < end {
+        if !is_digit(s[i]) { return std.u64.MAX }
+        fraction += (s[i] - 48).to_u64() * scale
+        scale /= 10
+        i += 1
+    }
+    whole * 1000 + fraction
+}
+
+fn aria(s: [u8], start: u64) -> u64 {
+    let n = s.len()
+    if start + 6 > n { return NONE }
+    for i in start..start + 6 {
+        if !is_word(s[i]) { return NONE }
+    }
+    let low = start + 6
+
+    // past = index after the last ']'
+    let past = n
+    while past > 0 && s[past - 1] != 93 { past -= 1 }
+    if past < low + 3 { return NONE }
+
+    let i = past - 3
+    while i >= low {
+        if s[i] == 37 && s[i + 1] == 41 {
+            let open = i - 1
+            while open >= low && (is_digit(s[open]) || s[open] == 46) { open -= 1 }
+            if open >= low && s[open] == 40 && open + 1 < i && is_digit(s[i - 1]) {
+                let milli = decimal(s, open + 1, i)
+                if milli != std.u64.MAX { return pack(milli, aria_eta(s, i + 2)) }
+            }
+        }
+        i -= 1
+    }
+    NONE
+}
+
+fn parse(s: [u8]) -> u64 {
+    let n = s.len()
+    let from = index_of(s, b"[download]", 0)
+    while from < n {
+        let result = download(s, from + 10)
+        if result != NONE {
+            return if from == 0 { result | TRANSIENT } else { result }
+        }
+        from = index_of(s, b"[download]", from + 1)
+    }
+
+    from = index_of(s, b"[#", 0)
+    while from < n {
+        let result = aria(s, from + 2)
+        if result != NONE {
+            return if from == 0 { result | TRANSIENT } else { result }
+        }
+        from = index_of(s, b"[#", from + 1)
+    }
+
+    let size = index_of(s, b"size=", 0)
+    if size < n {
+        let result: u64 = 99000
+        return if size == 0 || index_of(s, b"frame=", 0) == 0 { result | TRANSIENT } else { result }
+    }
+    NONE
+}
+
+@export("akari_parse_line")
+pub fn parse_line(line: [u8]) -> u64 {
+    parse(line)
+}
+
+test "download, aria2c and ffmpeg lines" {
+    assert parse(b"[download]  45.3% of 1MiB at 1MiB/s ETA 00:05") == (pack(45300, 5) | TRANSIENT)
+    assert parse(b"[#2089b0 1GiB/3GiB(3%) CN:1 ETA:1h2m3s]") == (pack(3000, 3723) | TRANSIENT)
+    assert parse(b"size=    256kB time=00:00:01.00") == (99000 | TRANSIENT)
+    assert parse(b"[youtube] abc") == NONE
+    assert parse(b"") == NONE
+}

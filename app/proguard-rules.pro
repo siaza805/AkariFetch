@@ -131,3 +131,6 @@
 
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
 -dontobfuscate
+
+# JNI entry points of the Blood core
+-keep class net.akiwave.akarifetch.core.stream.BloodLineParser { *; }

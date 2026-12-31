@@ -1,0 +1,6 @@
+Package {
+    name: "akari"
+    version: "0.1.0"
+    entry: "akari.core"
+    ffi: Ffi { symbols: ["akari_*"] }
+}

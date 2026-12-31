@@ -8,8 +8,8 @@ Updated at every milestone so work can resume after an interruption.
 | 1 | Toolchain + upstream build | done |
 | 2 | Baseline benchmark | done |
 | 3 | Rebrand, GPL credit, CI | done (44 Kotlin + 14 Python tests, github/fdroid/izzy release build, emulator smoke 3/3; pushed e69fedab) |
-| 4 | Blood hybrid core (ARM64, API 28+) with Kotlin fallback | in progress |
-| 5 | Bug fixes and performance, with regression tests | not started |
+| 4 | Blood hybrid core (ARM64, API 28+) with Kotlin fallback | code pushed; host parity 20,011/0; next: device test on emulator (CorePipelineTest) |
+| 5 | Bug fixes and performance, with regression tests | output handling fixed (c3afe8e9); LogDao, RuntimeManager startup still open |
 | 6 | After-benchmark, regression, final CI | not started |
 
 ## Baseline (upstream 1903dfd5, x86_64 release, API 34 emulator, home screen, 15 runs)
@@ -32,3 +32,8 @@ Plugin package ids `com.deniscerri.ytdl.*`, ytdlnis-packages repo, DB name, back
 - StreamGobbler: unbounded per-char StringBuffer.
 - LogDao.updateLog: rewrites the whole log on every line; DownloadWorker launches a coroutine per line.
 - RuntimeManager: hashes every asset and re-links directories on every launch.
+
+## Blood core
+- Sources: native/akari (Blood), native/akari_jni.c; `./native/build.sh` puts arm64 .so files in app/src/main/jniLibs (gitignored)
+- `./native/parity.sh` after the Kotlin unit tests compares Blood with KotlinLineParser
+- Device test: `python3 -m http.server 8765` in a folder with a 6 MiB sample.bin, install the debug + androidTest APKs, `adb shell am instrument -w -e class net.akiwave.akarifetch.CorePipelineTest net.akiwave.akarifetch.test/androidx.test.runner.AndroidJUnitRunner`
