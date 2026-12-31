@@ -20,4 +20,5 @@ __pycache__/
 # build outputs and dumps
 *.apk
 *.aab
-*.hprofnative/build/
+*.hprof
+native/build/
